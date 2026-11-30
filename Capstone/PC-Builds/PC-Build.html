@@ -10,9 +10,59 @@ list to add, remove, and edit components to a PC build.-->
     <title>PC Build Management</title>
 </head>
 <body>
+    <nav aria-label="Project pages">
+        <ul>
+            <li><a href="../HomePage/HomePage.html">Home</a></li>
+            <li><a href="../LoginPage/LoginPage.html">Login Page</a></li>
+            <li><a href="PC-Build.html" aria-current="page">PC Builds</a></li>
+            <li><a href="../ComparePage/ComparePage.html">Compare PC Builds</a></li>
+            <li><a href="../Assets/Contactform/ContactUs.html">Contact Us Form</a></li>
+        </ul>
+    </nav>
     <main class="panel">
         <h1>Manage Your PC Builds</h1>
-        <p>Use the dropdown to select a different list and add, remove, or edit components of your PC build.</p>
+        <p>Select a build to view its parts and add more components.</p>
+        <p>Builds are saved to Buildata.json when using the local project server.</p>
+        <label for="pc-build">Select PC Build:</label>
+        <select id="pc-build" name="pc-build">
+            <option value="">Start New Build</option>
+        </select>
+
+        <section id="build-details" hidden aria-live="polite">
+            <h2 id="build-title"></h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Part type</th>
+                        <th scope="col">Model</th>
+                        <th scope="col">Price</th>
+                    </tr>
+                </thead>
+                <tbody id="build-parts"></tbody>
+            </table>
+            <p>Total: <strong id="build-total"></strong></p>
+        </section>
+
+        <form id="build-form">
+            <fieldset id="build-fields" disabled>
+                <div id="build-name-field">
+                    <label for="build">Build name:</label>
+                    <input id="build" name="build" type="text" required>
+                </div>
+
+                <label for="parts">Part type:</label>
+                <input id="parts" name="parts" type="text" required>
+
+                <label for="model">Model:</label>
+                <input id="model" name="model" type="text" required>
+
+                <label for="price">Price:</label>
+                <input id="price" name="price" type="number" min="0" step="0.01" required>
+
+                <button id="add-part" type="submit">Create Build</button>
+            </fieldset>
+        </form>
     </main>
+    <script type="module" src="pc-build.js"></script>
 </body>
 </html>

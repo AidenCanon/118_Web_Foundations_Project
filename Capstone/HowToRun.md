@@ -1,0 +1,3 @@
+- Run `python Capstone\server.py` in the project terminal.
+- The home page opens in your default browser. If it does not, open the HTTP link printed in the terminal.
+- Keep the server running while using the site. Press Ctrl+C in the terminal to stop it.
