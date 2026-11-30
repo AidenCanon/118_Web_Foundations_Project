@@ -18,12 +18,12 @@
 2. User input
 3. Saving to a file or API 
 4. Calculation for the price of components
-5. Dark and light mode
+5. Compare Builds
 
 ## Optional/stretch features:
 1. Budget input 
 2. Sort components 
-3. Compare Builds
+3. Dark and light mode
 
 ## Out of scope:
 1. Compatibility warning
