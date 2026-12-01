@@ -1,0 +1,355 @@
+/* Shared design tokens keep colors, surfaces, and sizing consistent across pages. */
+:root {
+    color-scheme: light;
+    --primary-color: #3e00a3;
+    --secondary-color: #b1a8b9;
+    --font-color: #333;
+    --background-color: #f5f5f5;
+    --page-background: var(--background-color);
+    --surface: #fff;
+    --surface-raised: #f0edf3;
+    --border: #ded8e3;
+    --text: var(--font-color);
+    --muted-text: #68616e;
+    --accent: var(--primary-color);
+    --accent-hover: #5524bd;
+    --accent-soft: #efe9f7;
+    --success: #236b4c;
+    --background-glow: #e8def5;
+    --surface-highlight: #fbfaff;
+    --radius: 14px;
+    --content-width: 1080px;
+}
+
+/* Theme values change centrally when the account menu toggles dark mode. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --primary-color: #b19aff;
+    --secondary-color: #51485e;
+    --font-color: #eeeaf3;
+    --background-color: #10101b;
+    --surface: #1a1723;
+    --surface-raised: #272231;
+    --border: #41394d;
+    --muted-text: #b7afc1;
+    --accent-hover: #d0c3ff;
+    --accent-soft: #302744;
+    --success: #75d7a8;
+    --background-glow: #282044;
+    --surface-highlight: #211d2b;
+}
+
+* {
+    /* Include padding and borders in declared widths to keep layout sizing predictable. */
+    box-sizing: border-box;
+}
+
+/* The body sets the shared reading surface, spacing, and base typography. */
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 1.5rem;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 50% -20%, var(--background-glow) 0, transparent 55%),
+        var(--page-background);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+/* Flexible navigation wraps cleanly instead of crowding page content. */
+nav {
+    max-width: var(--content-width);
+    margin: 0 auto 2rem;
+    padding: 0.65rem;
+    background: var(--surface);
+    border: 1px solid var(--secondary-color);
+    border-radius: var(--radius);
+}
+
+nav ul {
+    /* Flex wrapping lets links move onto another line before they become cramped. */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Push the account/contact pair to the far side after the primary page links. */
+nav li.nav-right-start {
+    margin-left: auto;
+}
+
+nav a {
+    display: block;
+    padding: 0.65rem 0.9rem;
+    border-radius: 9px;
+    color: var(--muted-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    color: var(--primary-color);
+    background: var(--accent-soft);
+}
+
+.account-menu-container {
+    position: relative;
+}
+
+.account-menu-toggle {
+    min-height: auto;
+    padding: 0.65rem 0.9rem;
+    color: var(--muted-text);
+    background: transparent;
+    border-color: transparent;
+}
+
+.account-menu-toggle:hover:not(:disabled) {
+    color: var(--primary-color);
+    background: var(--accent-soft);
+    transform: none;
+}
+
+.account-menu {
+    /* Position the generated account menu beside its toggle without shifting page content. */
+    position: absolute;
+    z-index: 2;
+    top: calc(100% + 0.55rem);
+    right: 0;
+    display: grid;
+    gap: 0.45rem;
+    width: min(240px, calc(100vw - 2rem));
+    padding: 0.65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 18%);
+}
+
+.account-menu button {
+    width: 100%;
+    text-align: left;
+}
+
+/* A constrained, padded panel separates each page's primary task from navigation. */
+main.panel {
+    width: min(100%, var(--content-width));
+    margin: 0 auto;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    overflow-x: auto;
+    background: linear-gradient(145deg, var(--surface), var(--surface-highlight));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 70px rgb(0 0 0 / 28%);
+}
+
+h1,
+h2 {
+    /* Compact heading line-height strengthens the page's visual hierarchy. */
+    line-height: 1.2;
+}
+
+h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    letter-spacing: -0.035em;
+}
+
+h2 {
+    margin: 1.8rem 0 0.8rem;
+    font-size: 1.35rem;
+}
+
+p {
+    color: var(--muted-text);
+}
+
+a {
+    color: var(--primary-color);
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+/* Grid-based forms align labels and controls for easier scanning and input. */
+form {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 620px;
+    margin-top: 1.5rem;
+}
+
+label {
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    /* Consistent full-width controls make forms easier to scan and use on touch screens. */
+    width: 100%;
+    min-height: 2.8rem;
+    padding: 0.7rem 0.85rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #766e7c;
+}
+
+/* Visible keyboard focus makes interactive controls easier to locate. */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgb(62 0 163 / 30%);
+    outline-offset: 2px;
+}
+
+button {
+    /* Shared button sizing provides a clear, reusable action target. */
+    min-height: 2.75rem;
+    padding: 0.65rem 1rem;
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+button:hover:not(:disabled) {
+    color: var(--font-color);
+    background: var(--secondary-color);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    /* Disabled actions remain visible but communicate that they cannot be activated. */
+    color: var(--muted-text);
+    background: var(--surface-raised);
+    cursor: not-allowed;
+}
+
+fieldset {
+    /* Group related build inputs and retain a compact layout when the form is enabled. */
+    display: grid;
+    gap: 0.8rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+fieldset:disabled {
+    opacity: 0.65;
+}
+
+/* Tables keep build and comparison data aligned; narrow screens can scroll the panel. */
+table {
+    width: 100%;
+    margin-top: 1.25rem;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted-text);
+    background: var(--surface-raised);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+tbody tr:hover {
+    background: var(--accent-soft);
+}
+
+tfoot {
+    font-weight: 700;
+}
+
+[role="status"] {
+    /* Status messages use the theme's success color while staying in normal page flow. */
+    color: var(--success);
+}
+
+[hidden] {
+    /* Preserve the native hidden state even when another display rule would override it. */
+    display: none !important;
+}
+
+/* Reflow navigation and tighten spacing on small screens. */
+@media (max-width: 600px) {
+    body {
+        padding: 0.75rem;
+    }
+
+    nav {
+        margin-bottom: 1rem;
+    }
+
+    nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    nav li.nav-right-start {
+        margin-left: 0;
+    }
+
+    nav a {
+        height: 100%;
+        padding: 0.6rem;
+        text-align: center;
+    }
+
+    main.panel {
+        padding: 1.25rem 1rem;
+    }
+
+    th,
+    td {
+        padding: 0.65rem 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Respect users who ask the browser to minimize motion. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,24 +1,27 @@
-<!-- This page will be used for displaying and managingPC builds for 
-the Capstone project. 
-On this page i would like to be able to with a drop down select a different 
-list to add, remove, and edit components to a PC build.-->
+<!-- The navigation connects the Capstone pages; the main panel groups build
+selection, a live component table, and forms around one build-management task.
+Stable element IDs let the page module update these regions from saved JSON
+data, while the shared stylesheet keeps controls consistent and readable. -->
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../Assets/CSS/Style.css">
     <title>PC Build Management</title>
 </head>
 <body>
+    <!-- Shared navigation links to the Capstone pages. -->
     <nav aria-label="Project pages">
         <ul>
             <li><a href="../HomePage/HomePage.html">Home</a></li>
-            <li><a href="../LoginPage/LoginPage.html">Login Page</a></li>
             <li><a href="PC-Build.html" aria-current="page">PC Builds</a></li>
             <li><a href="../ComparePage/ComparePage.html">Compare PC Builds</a></li>
+            <li class="nav-right-start"><a href="../LoginPage/LoginPage.html">Login Page</a></li>
             <li><a href="../Assets/Contactform/ContactUs.html">Contact Us Form</a></li>
         </ul>
     </nav>
+    <!-- Provides controls to create, select, and manage PC builds. -->
     <main class="panel">
         <h1>Manage Your PC Builds</h1>
         <p>Select a build to view its parts and add more components.</p>
@@ -28,6 +31,7 @@ list to add, remove, and edit components to a PC build.-->
             <option value="">Start New Build</option>
         </select>
 
+        <!-- Shows the selected build's parts, actions, and calculated total. -->
         <section id="build-details" hidden aria-live="polite">
             <h2 id="build-title"></h2>
             <table>
@@ -36,13 +40,31 @@ list to add, remove, and edit components to a PC build.-->
                         <th scope="col">Part type</th>
                         <th scope="col">Model</th>
                         <th scope="col">Price</th>
+                        <th scope="col">Actions</th>
                     </tr>
                 </thead>
                 <tbody id="build-parts"></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4">
+                            <button type="button" id="edit-build">Edit Build</button>
+                            <button type="button" id="delete-build">Delete Build</button>
+                        </td>
+                    </tr>
+                </tfoot>
             </table>
             <p>Total: <strong id="build-total"></strong></p>
         </section>
 
+        <!-- Shown when the user chooses to rename an existing build. -->
+        <form id="rename-build-form" hidden>
+            <label for="rename-build-name">New build name:</label>
+            <input id="rename-build-name" name="rename-build-name" type="text" required>
+            <button type="submit">Save Build Name</button>
+            <button id="cancel-rename-build" type="button">Cancel</button>
+        </form>
+
+        <!-- Adds a build or component; editing is enabled by the page module. -->
         <form id="build-form">
             <fieldset id="build-fields" disabled>
                 <div id="build-name-field">
@@ -63,6 +85,9 @@ list to add, remove, and edit components to a PC build.-->
             </fieldset>
         </form>
     </main>
+    <!-- Shared script manages the demo account menu and saved theme preference. -->
+    <script src="../LoginPage/login.js" defer></script>
+    <!-- Loads and saves build data and handles build-management actions. -->
     <script type="module" src="pc-build.js"></script>
 </body>
 </html>

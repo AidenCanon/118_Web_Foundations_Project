@@ -1,26 +1,32 @@
-<!-- This page will be used for login purposes to save the users actions 
-and provide authentication for accessing the Capstone project features.
--->
+<!-- The main panel groups the demo login fields and status feedback; matching
+labels and IDs support browser validation and JavaScript DOM updates. Shared
+CSS makes the form readable and keyboard-friendly. The script stores only a
+demo username in local storage, not real credentials or authentication. -->
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../Assets/CSS/Style.css">
     <title>Login Page</title>
 </head>
 <body>
+    <!-- Shared navigation links to the Capstone pages. -->
     <nav aria-label="Project pages">
         <ul>
             <li><a href="../HomePage/HomePage.html">Home</a></li>
-            <li><a href="LoginPage.html" aria-current="page">Login Page</a></li>
             <li><a href="../PC-Builds/PC-Build.html">PC Builds</a></li>
             <li><a href="../ComparePage/ComparePage.html">Compare PC Builds</a></li>
+            <li class="nav-right-start"><a href="LoginPage.html" aria-current="page">Login Page</a></li>
             <li><a href="../Assets/Contactform/ContactUs.html">Contact Us Form</a></li>
         </ul>
     </nav>
+    <!-- Collects a username for this browser's demo session. -->
     <main class="panel">
         <h1>Login</h1>
-        <form>
+        <p>Demo login only. Your password is not saved.</p>
+        <p id="login-status" role="status" hidden></p>
+        <form id="loginForm">
             <label for="username">Username:</label>
             <input type="text" id="username" name="username" required>
             <label for="password">Password:</label>
@@ -28,5 +34,7 @@ and provide authentication for accessing the Capstone project features.
             <button type="submit">Login</button>
         </form>
     </main>
+    <!-- Handles demo login state, account-menu events, and persistent theme state. -->
+    <script src="login.js" defer></script>
 </body>
 </html>

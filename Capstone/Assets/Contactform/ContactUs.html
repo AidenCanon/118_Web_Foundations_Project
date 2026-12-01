@@ -1,22 +1,26 @@
-<!-- This page will contain a contact form for users to reach out with questions, 
-feedback, or support requests. -->
+<!-- The navigation and main panel follow the shared site structure; the
+contact form groups required name, email, and message input. Native form
+validation and shared focus/layout styles support clear, keyboard-friendly use. -->
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../CSS/Style.css">
     <title>Contact Us</title>
 </head>
 <body>
+    <!-- Shared navigation links to the Capstone pages. -->
     <nav aria-label="Project pages">
         <ul>
             <li><a href="../../HomePage/HomePage.html">Home</a></li>
-            <li><a href="../../LoginPage/LoginPage.html">Login Page</a></li>
             <li><a href="../../PC-Builds/PC-Build.html">PC Builds</a></li>
             <li><a href="../../ComparePage/ComparePage.html">Compare PC Builds</a></li>
+            <li class="nav-right-start"><a href="../../LoginPage/LoginPage.html">Login Page</a></li>
             <li><a href="ContactUs.html" aria-current="page">Contact Us Form</a></li>
         </ul>
     </nav>
+    <!-- Collects a user's name, email address, and message. -->
     <main class="panel">
         <h1>Contact Us</h1>
         <form>
@@ -29,5 +33,7 @@ feedback, or support requests. -->
             <button type="submit">Submit</button>
         </form>
     </main>
+    <!-- Shared script manages the demo account menu and saved theme preference. -->
+    <script src="../../LoginPage/login.js" defer></script>
 </body>
 </html>

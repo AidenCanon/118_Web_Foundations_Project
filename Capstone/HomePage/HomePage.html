@@ -1,28 +1,31 @@
-<!-- Home Page for the Capstone Project
-This page will serve as the main loading page but it will will provide links
-to the other pages and also be the information hub for the project such as
-telling users what the page does and allows them to do and what
-the web page may help with.-->
+<!-- The navigation provides access to each feature, while the main panel
+serves as the site's introduction. Shared CSS supplies the consistent layout;
+the shared script adds the demo account menu and theme behavior when applicable. -->
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../Assets/CSS/Style.css">
     <title>Capstone Home Page</title>
 </head>
 <body>
+    <!-- Shared navigation links to the Capstone pages. -->
     <nav aria-label="Project pages">
         <ul>
             <li><a href="HomePage.html" aria-current="page">Home</a></li>
-            <li><a href="../LoginPage/LoginPage.html">Login Page</a></li>
             <li><a href="../PC-Builds/PC-Build.html">PC Builds</a></li>
             <li><a href="../ComparePage/ComparePage.html">Compare PC Builds</a></li>
+            <li class="nav-right-start"><a href="../LoginPage/LoginPage.html">Login Page</a></li>
             <li><a href="../Assets/Contactform/ContactUs.html">Contact Us Form</a></li>
         </ul>
     </nav>
+    <!-- Introduces the site and directs users to its main features. -->
     <main class="panel">
         <h1>Welcome to the Capstone Project Home Page</h1>
         <p>This page serves as the main hub for navigating the Capstone project.</p>
     </main>
+    <!-- Shared script restores account and theme state from local storage. -->
+    <script src="../LoginPage/login.js" defer></script>
 </body>
 </html>

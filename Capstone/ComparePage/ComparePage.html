@@ -1,25 +1,67 @@
-<!--This page will have dropdowns to select different PC builds and compare their components 
-lists will be loaded from an api for comparison purposes.-->
+<!-- The semantic navigation and main panel organize the two build inputs,
+status feedback, and accessible comparison results. The page module uses
+these IDs to render differences from saved JSON; shared styling keeps the
+selectors and comparison table usable across screen sizes. -->
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../Assets/CSS/Style.css">
     <title>Compare PC Builds</title>
 </head>
 <body>
+    <!-- Shared navigation links to the Capstone pages. -->
     <nav aria-label="Project pages">
         <ul>
             <li><a href="../HomePage/HomePage.html">Home</a></li>
-            <li><a href="../LoginPage/LoginPage.html">Login Page</a></li>
             <li><a href="../PC-Builds/PC-Build.html">PC Builds</a></li>
             <li><a href="ComparePage.html" aria-current="page">Compare PC Builds</a></li>
+            <li class="nav-right-start"><a href="../LoginPage/LoginPage.html">Login Page</a></li>
             <li><a href="../Assets/Contactform/ContactUs.html">Contact Us Form</a></li>
         </ul>
     </nav>
+    <!-- Selects two saved builds and displays their comparison. -->
     <main class="panel">
         <h1>Compare PC Builds</h1>
-        <p>Select different PC builds from the dropdowns below to compare their components.</p>
+        <p>Select PC builds to compare their components and prices.</p>
+        <!-- Build selectors are populated by the page module. -->
+        <label for="first-build">First Build:</label>
+        <select id="first-build" name="first-build">
+            <option value="">Select First Build</option>
+        </select>
+        <label for="second-build">Second Build:</label>
+        <select id="second-build" name="second-build">
+            <option value="">Select Second Build</option>
+        </select>
+        <p id="comparison-message" role="status"></p>
+        <!-- Comparison rows and totals are rendered after a comparison. -->
+        <section id="comparison-results" hidden aria-live="polite">
+            <h2>Comparison Results</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Part type</th>
+                        <th scope="col">First Build</th>
+                        <th scope="col">Second Build</th>
+                    </tr>
+                </thead>
+                <tbody id="comparison-parts"></tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row">Total</th>
+                        <td id="first-build-total"></td>
+                        <td id="second-build-total"></td>
+                    </tr>
+                </tfoot>
+            </table>
+            <p id="price-comparison"></p>
+        </section>
+        <button id="compare-builds" type="button" disabled>Compare Builds</button>
     </main>
+    <!-- Shared script manages the demo account menu and saved theme preference. -->
+    <script src="../LoginPage/login.js" defer></script>
+    <!-- Loads build data and handles comparison interactions. -->
+    <script type="module" src="compare-page.js"></script>
 </body>
 </html>
