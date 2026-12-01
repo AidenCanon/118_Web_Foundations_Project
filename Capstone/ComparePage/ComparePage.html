@@ -1,6 +1,6 @@
 <!-- The semantic navigation and main panel organize the two build inputs,
-status feedback, and accessible comparison results. The page module uses
-these IDs to render differences from saved JSON; shared styling keeps the
+status feedback, and accessible comparison results. The page script uses
+these IDs to render differences from saved builds; shared styling keeps the
 selectors and comparison table usable across screen sizes. -->
 <!doctype html>
 <html lang="en">
@@ -61,7 +61,8 @@ selectors and comparison table usable across screen sizes. -->
     </main>
     <!-- Shared script manages the demo account menu and saved theme preference. -->
     <script src="../LoginPage/login.js" defer></script>
-    <!-- Loads build data and handles comparison interactions. -->
-    <script type="module" src="compare-page.js"></script>
+    <!-- Loads browser-stored build data and handles comparison interactions. -->
+    <script src="../Assets/build-storage.js" defer></script>
+    <script src="compare-page.js" defer></script>
 </body>
 </html>

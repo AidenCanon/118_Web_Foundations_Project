@@ -1,6 +1,6 @@
 <!-- The navigation connects the Capstone pages; the main panel groups build
 selection, a live component table, and forms around one build-management task.
-Stable element IDs let the page module update these regions from saved JSON
+Stable element IDs let the page script update these regions from browser storage
 data, while the shared stylesheet keeps controls consistent and readable. -->
 <!doctype html>
 <html lang="en">
@@ -25,7 +25,7 @@ data, while the shared stylesheet keeps controls consistent and readable. -->
     <main class="panel">
         <h1>Manage Your PC Builds</h1>
         <p>Select a build to view its parts and add more components.</p>
-        <p>Builds are saved to Buildata.json when using the local project server.</p>
+        <p>Builds are saved in this browser on this device.</p>
         <label for="pc-build">Select PC Build:</label>
         <select id="pc-build" name="pc-build">
             <option value="">Start New Build</option>
@@ -87,7 +87,13 @@ data, while the shared stylesheet keeps controls consistent and readable. -->
     </main>
     <!-- Shared script manages the demo account menu and saved theme preference. -->
     <script src="../LoginPage/login.js" defer></script>
-    <!-- Loads and saves build data and handles build-management actions. -->
-    <script type="module" src="pc-build.js"></script>
+    <!-- Browser-storage version: active without the local server. -->
+
+    <!-- Load the browser-storage scripts for managing PC builds. -->
+    <script src="../Assets/build-storage.js" defer></script>
+    <script src="AltPc.js" defer></script>
+    <!-- Server-storage version:
+    <script src="pc-build.js" defer></script>
+    -->
 </body>
 </html>

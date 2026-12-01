@@ -7,17 +7,22 @@ const comparisonMessage = document.getElementById('comparison-message');
 const firstBuildTotal = document.getElementById('first-build-total');
 const secondBuildTotal = document.getElementById('second-build-total');
 const priceComparison = document.getElementById('price-comparison');
-// The loaded JSON array is the comparison page's state for selectors and totals.
+// The loaded build array is the comparison page's state for selectors and totals.
 let builds = [];
 
 // Loads saved builds, fills both selectors, and reports empty or invalid data.
 async function loadBuilds() {
     try {
-        const response = await fetch('../Assets/Buildata.json', { cache: 'no-store' });
-        if (!response.ok) {
-            throw new Error(`Could not load builds (${response.status})`);
+        let data;
+        if (typeof BuildStorage !== 'undefined') {
+            data = BuildStorage.read();
+        } else {
+            const response = await fetch('../Assets/Buildata.json', { cache: 'no-store' });
+            if (!response.ok) {
+                throw new Error(`Could not load builds (${response.status})`);
+            }
+            data = await response.json();
         }
-        const data = await response.json();
         // Validate the response before it becomes shared page state or populates controls.
         if (!Array.isArray(data)) {
             throw new Error('Build data must be an array.');

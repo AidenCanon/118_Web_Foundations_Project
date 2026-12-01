@@ -1,3 +1,6 @@
 - Run `python Capstone\server.py` in the project terminal.
 - The home page opens in your default browser. If it does not, open the HTTP link printed in the terminal.
 - Keep the server running while using the site. Press Ctrl+C in the terminal to stop it.
+- PC Builds and Compare Builds use browser storage instead of the server's JSON file. Builds stay in the same browser and device until its site data is cleared.
+- These pages can also be opened directly without the server, but browsers may treat local files as separate storage origins, so sharing builds between pages is not guaranteed. If that happens, use the local server.
+- Direct-file, localhost, and 127.0.0.1 addresses can have separate browser storage; use the same address consistently.
