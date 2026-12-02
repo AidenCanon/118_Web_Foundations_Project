@@ -12,3 +12,10 @@ I did state like cash showed in his demo i have yet to have it change the theme 
 
 ---
 ## Instructor Comments
+
+### Quality Work
+- `renderCount()` centralizes updates to the task-count display, and loading the JSON file and adding a task updated the count as expected.
+- The theme selector saves its value in `localStorage` and restores it after reload. The status text reflects the selected value, matching the selection-and-persistence behavior demonstrated in class.
+
+### Suggested Improvements
+- Keep the task data and count synchronized after editing. The Remove button still uses the task's original title, so removing an edited task removes it from the list but not from the task array or count; the browser showed a count of 3 with only 2 visible tasks.

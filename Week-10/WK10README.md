@@ -17,3 +17,10 @@ For the question in the schoology a challenge i faced because i had never ran in
 
 ---
 ## Instructor Comments
+
+### Quality Work
+- `fetchPost()` uses `async`/`await` to retrieve a post, checks the response, parses selected JSON fields, and displays the title and body. The page shows loading feedback and a visible error message if the request fails.
+- The README explains how you investigated the unexpected response and why you kept the sample API data. The Fetch Post interaction was verified in the browser.
+
+### Suggested Improvements
+- In the README, label the `.then()` explanation as the earlier implementation and identify the submitted `async`/`await` code as the final version. This is only to make the development history clear, not a suggestion to use `async`/`await` for browser rendering.
