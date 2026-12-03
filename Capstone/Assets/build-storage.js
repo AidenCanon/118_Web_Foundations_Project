@@ -10,7 +10,10 @@ const BuildStorage = {
             !build || typeof build !== 'object' || Array.isArray(build) ||
             ['build', 'parts', 'model'].some(field =>
                 typeof build[field] !== 'string' || !build[field].trim()) ||
-            typeof build.price !== 'number' || !Number.isFinite(build.price) || build.price < 0
+            typeof build.price !== 'number' || !Number.isFinite(build.price) || build.price < 0 ||
+            (build.budget !== undefined && build.budget !== null &&
+                (typeof build.budget !== 'number' || !Number.isFinite(build.budget) ||
+                    build.budget < 0))
         )) {
             throw new Error('Saved build data is invalid.');
         }

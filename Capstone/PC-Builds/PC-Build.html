@@ -54,6 +54,8 @@ data, while the shared stylesheet keeps controls consistent and readable. -->
                 </tfoot>
             </table>
             <p>Total: <strong id="build-total"></strong></p>
+            <p>Budget: <strong id="build-budget"></strong></p>
+            <p>Remaining: <strong id="build-remaining"></strong></p>
         </section>
 
         <!-- Shown when the user chooses to rename an existing build. -->
@@ -80,6 +82,9 @@ data, while the shared stylesheet keeps controls consistent and readable. -->
 
                 <label for="price">Price:</label>
                 <input id="price" name="price" type="number" min="0" step="0.01" required>
+
+                <label for="budget">Budget:</label>
+                <input id="budget" name="budget" type="number" min="0" step="0.01">
 
                 <button id="add-part" type="submit">Create Build</button>
             </fieldset>
